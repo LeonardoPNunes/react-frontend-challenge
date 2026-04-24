@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 42 33% 97%;
+  --foreground: 220 24% 16%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 24% 16%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 24% 16%;
+  --primary: 201 96% 32%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 40 80% 92%;
+  --secondary-foreground: 24 24% 22%;
+  --muted: 210 20% 94%;
+  --muted-foreground: 215 14% 42%;
+  --accent: 39 88% 56%;
+  --accent-foreground: 24 24% 14%;
+  --destructive: 0 72% 51%;
+  --border: 220 16% 86%;
+  --input: 220 16% 86%;
+  --ring: 201 96% 32%;
+  --radius: 1rem;
+}
+
+.dark {
+  --background: 218 35% 8%;
+  --foreground: 42 33% 96%;
+  --card: 217 33% 12%;
+  --card-foreground: 42 33% 96%;
+  --popover: 217 33% 12%;
+  --popover-foreground: 42 33% 96%;
+  --primary: 191 91% 46%;
+  --primary-foreground: 222 47% 11%;
+  --secondary: 218 22% 18%;
+  --secondary-foreground: 42 33% 96%;
+  --muted: 217 19% 18%;
+  --muted-foreground: 214 20% 72%;
+  --accent: 43 96% 56%;
+  --accent-foreground: 24 24% 14%;
+  --destructive: 0 72% 55%;
+  --border: 218 18% 22%;
+  --input: 218 18% 22%;
+  --ring: 191 91% 46%;
+}
+
+* {
+  @apply border-border;
+}
+
+body {
+  @apply min-h-screen bg-background bg-hero-glow text-foreground antialiased;
+  font-family:
+    "IBM Plex Sans",
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+#root {
+  @apply min-h-screen;
+}
+
+a {
+  @apply text-inherit no-underline;
+}
