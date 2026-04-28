@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Search } from "lucide-react";
-import { useState } from "react";
+import { Loader2, Search } from "lucide-react";
+import { useRef, useState } from "react";
 
 import { booksQueries } from "@/entities/books/api/books-queries";
 import { BookCard } from "@/features/books-discovery/ui/book-card";
@@ -29,6 +29,7 @@ export const DiscoverPage = () => {
     orderBy: "relevance",
   });
   const [page, setPage] = useState(1);
+  const resultsSectionRef = useRef<HTMLDivElement | null>(null);
 
   const debouncedSearch = useDebouncedValue(search, 600);
   const query = useQuery(
@@ -44,6 +45,20 @@ export const DiscoverPage = () => {
     1,
     Math.ceil((query.data?.totalItems ?? 0) / (query.data?.pageSize ?? 12)),
   );
+
+  const handlePageChange = (nextPage: number) => {
+    setPage(nextPage);
+    const resultsTop = resultsSectionRef.current?.getBoundingClientRect().top;
+
+    if (resultsTop === undefined) {
+      return;
+    }
+
+    window.scrollTo({
+      top: window.scrollY + resultsTop - 96,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <div className="space-y-6">
@@ -112,9 +127,10 @@ export const DiscoverPage = () => {
       {!query.isPending &&
       !query.isError &&
       (query.data?.items.length ?? 0) > 0 ? (
-        <>
+        <div ref={resultsSectionRef} className="space-y-3">
           {query.isFetching ? (
-            <p className="text-sm text-muted-foreground">
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Loader2 className="h-4 w-4 animate-spin" />
               Atualizando resultados...
             </p>
           ) : null}
@@ -132,21 +148,21 @@ export const DiscoverPage = () => {
               <Button
                 type="button"
                 variant="outline"
-                disabled={page === 1}
-                onClick={() => setPage((currentPage) => currentPage - 1)}
+                disabled={page === 1 || query.isFetching}
+                onClick={() => handlePageChange(page - 1)}
               >
                 Anterior
               </Button>
               <Button
                 type="button"
-                disabled={page >= totalPages}
-                onClick={() => setPage((currentPage) => currentPage + 1)}
+                disabled={page >= totalPages || query.isFetching}
+                onClick={() => handlePageChange(page + 1)}
               >
                 Proxima
               </Button>
             </div>
           </div>
-        </>
+        </div>
       ) : null}
 
       <Card className="bg-secondary/35">
