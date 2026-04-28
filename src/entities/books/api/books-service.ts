@@ -19,6 +19,22 @@ const API_URL = apiUrl || 'https://www.googleapis.com/books/v1';
 
 const PAGE_SIZE = 12;
 
+const parsePublishedDate = (value: string | null) => {
+  if (!value) {
+    return Number.NEGATIVE_INFINITY;
+  }
+
+  const normalizedValue =
+    value.length === 4
+      ? `${value}-01-01`
+      : value.length === 7
+        ? `${value}-01`
+        : value;
+  const timestamp = Date.parse(normalizedValue);
+
+  return Number.isNaN(timestamp) ? Number.NEGATIVE_INFINITY : timestamp;
+};
+
 const buildUrl = (path: string, params?: Record<string, string>) => {
   const url = new URL(`${API_URL}${path}`);
 
@@ -86,11 +102,24 @@ export const booksService = {
 
     const payload = (await response.json()) as unknown;
 
-    return mapGoogleBooksSearchResponse(
+    const mappedResponse = mapGoogleBooksSearchResponse(
       payload as GoogleBooksSearchPayload,
       params.page,
       PAGE_SIZE,
     );
+
+    if (params.orderBy === 'newest') {
+      return {
+        ...mappedResponse,
+        items: [...mappedResponse.items].sort(
+          (a, b) =>
+            parsePublishedDate(b.publishedDate) -
+            parsePublishedDate(a.publishedDate),
+        ),
+      };
+    }
+
+    return mappedResponse;
   },
   async getById(bookId: string): Promise<Book> {
     const response = await fetch(buildUrl(`/volumes/${bookId}`));
