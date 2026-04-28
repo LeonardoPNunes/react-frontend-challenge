@@ -1,0 +1,12 @@
+import '@/app/styles/globals.css';
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+
+import { AppRouterProvider } from '@/app/providers/router-provider';
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <AppRouterProvider />
+  </React.StrictMode>,
+);
