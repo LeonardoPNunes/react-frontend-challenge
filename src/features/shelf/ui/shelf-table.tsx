@@ -79,26 +79,11 @@ export const ShelfTable = ({ data }: { data: ShelfBook[] }) => {
         cell: ({ row }) => (
           <div className="min-w-[120px]">
             <p className="font-medium">{row.original.title}</p>
-            <p className="text-xs text-muted-foreground">
-              {row.original.authors.length > 0
-                ? row.original.authors.join(", ")
-                : "Autor desconhecido"}
-            </p>
           </div>
         ),
       }),
       columnHelper.accessor("authors", {
-        header: ({ column }) => (
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-          >
-            Autor
-            <ArrowUpDown className="h-4 w-4" />
-          </Button>
-        ),
+        header: "Autor",
         cell: ({ row }) => (
           <div className="min-w-[120px]">
             <p className="font-medium">
@@ -134,10 +119,14 @@ export const ShelfTable = ({ data }: { data: ShelfBook[] }) => {
                 updateStatus(row.original.id, value as ShelfStatus)
               }
             >
-              <SelectTrigger className="h-9 rounded-xl" />
+              <SelectTrigger className="h-9 rounded-xl whitespace-nowrap" />
               <SelectContent>
                 {shelfStatusOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
+                  <SelectItem
+                    key={option.value}
+                    value={option.value}
+                    className="whitespace-nowrap"
+                  >
                     {option.label}
                   </SelectItem>
                 ))}
