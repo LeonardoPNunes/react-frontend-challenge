@@ -1,16 +1,10 @@
-import { Link } from '@tanstack/react-router';
+import { Link } from "@tanstack/react-router";
 
-import { useShelfStore } from '@/features/shelf/model/shelf-store';
-import { ShelfTable } from '@/features/shelf/ui/shelf-table';
-import { Button } from '@/shared/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/shared/ui/card';
-import { EmptyState } from '@/shared/ui/empty-state';
+import { useShelfStore } from "@/features/shelf/model/shelf-store";
+import { ShelfTable } from "@/features/shelf/ui/shelf-table";
+import { Button } from "@/shared/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
+import { EmptyState } from "@/shared/ui/empty-state";
 
 export const ShelfPage = () => {
   const books = useShelfStore((state) => state.books);
@@ -34,9 +28,6 @@ export const ShelfPage = () => {
       <Card>
         <CardHeader>
           <CardTitle>Estante virtual</CardTitle>
-          <CardDescription>
-            Tabela com TanStack Table, ordenacao por titulo e status, persistida via Zustand.
-          </CardDescription>
         </CardHeader>
         <CardContent>
           <ShelfTable data={books} />

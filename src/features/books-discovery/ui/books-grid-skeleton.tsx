@@ -1,4 +1,4 @@
-import { Skeleton } from '@/shared/ui/skeleton';
+import { Skeleton } from "@/shared/ui/skeleton";
 
 export const BooksGridSkeleton = () => (
   <div className="grid gap-4 lg:grid-cols-2">

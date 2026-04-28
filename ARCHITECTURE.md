@@ -4,7 +4,7 @@
 
 O projeto segue uma estrutura modular inspirada em Feature-Sliced Design:
 
-- `app`: bootstrap, providers globais e estilos.
+- `app`: tailwind, providers globais e estilos.
 - `routes`: rotas do TanStack Router e guards de autenticação.
 - `entities`: modelos e adapters de domínio, como livros.
 - `features`: regras de negócio isoladas por módulo (`auth`, `books-discovery`, `book-details`, `shelf`).

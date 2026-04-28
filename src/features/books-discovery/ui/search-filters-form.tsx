@@ -1,17 +1,20 @@
-import { useForm } from '@tanstack/react-form';
+import { useForm } from "@tanstack/react-form";
 
-import { orderByOptions, printTypeOptions } from '@/features/books-discovery/model/search-filters';
-import { Button } from '@/shared/ui/button';
+import {
+  orderByOptions,
+  printTypeOptions,
+} from "@/features/books-discovery/model/search-filters";
+import { Button } from "@/shared/ui/button";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-} from '@/shared/ui/select';
+} from "@/shared/ui/select";
 
 type SearchFiltersValues = {
-  printType: 'all' | 'books' | 'magazines';
-  orderBy: 'relevance' | 'newest';
+  printType: "all" | "books" | "magazines";
+  orderBy: "relevance" | "newest";
 };
 
 type SearchFiltersFormProps = {
@@ -44,7 +47,9 @@ export const SearchFiltersForm = ({
         children={(field) => (
           <Select
             value={field.state.value}
-            onValueChange={(value) => field.handleChange(value as SearchFiltersValues['printType'])}
+            onValueChange={(value) =>
+              field.handleChange(value as SearchFiltersValues["printType"])
+            }
           >
             <SelectTrigger aria-label="Filtro por tipo de impressao" />
             <SelectContent>
@@ -63,7 +68,9 @@ export const SearchFiltersForm = ({
         children={(field) => (
           <Select
             value={field.state.value}
-            onValueChange={(value) => field.handleChange(value as SearchFiltersValues['orderBy'])}
+            onValueChange={(value) =>
+              field.handleChange(value as SearchFiltersValues["orderBy"])
+            }
           >
             <SelectTrigger aria-label="Filtro por ordenacao" />
             <SelectContent>
@@ -77,7 +84,7 @@ export const SearchFiltersForm = ({
         )}
       />
 
-      <Button type="submit" variant="secondary">
+      <Button type="submit" variant="default">
         Aplicar filtros
       </Button>
     </form>

@@ -12,10 +12,16 @@ O projeto implementado foi o **Libris**, um gerenciador de biblioteca pessoal co
 npm install
 ```
 
-2. Copie o arquivo de ambiente se quiser customizar a URL base da API:
+2. Copie o arquivo de ambiente se quiser customizar a URL base da API ou informar uma chave da Google Books API:
 
 ```bash
 copy .env.example .env
+```
+
+Se a API responder com erro de cota `429`, preencha:
+
+```bash
+VITE_GOOGLE_BOOKS_API_KEY=your_google_books_key
 ```
 
 3. Rode em desenvolvimento:
@@ -60,6 +66,6 @@ npm run test
 
 ## Observações
 
-- O projeto roda sem chave de API.
+- O projeto pode rodar sem chave de API, mas uma chave própria é recomendada para evitar erro de cota `429`.
 - A Google Books API pode sofrer rate limit em buscas intensas.
 - A estante e a sessão sobrevivem ao refresh por persistência local.

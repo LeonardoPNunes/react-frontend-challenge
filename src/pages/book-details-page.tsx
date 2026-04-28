@@ -26,7 +26,7 @@ export const BookDetailsPage = ({ bookId }: BookDetailsPageProps) => {
     return (
       <EmptyState
         title="Detalhes indisponiveis"
-        description="Nao foi possivel carregar este livro agora."
+        description={query.error.message}
         action={
           <Button type="button" onClick={() => void query.refetch()}>
             Tentar novamente

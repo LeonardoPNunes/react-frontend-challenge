@@ -1,4 +1,5 @@
 import type { Book, SearchBooksResponse } from '@/entities/books/model/book';
+import { htmlToText } from '@/shared/lib/html';
 
 export type GoogleBookVolume = {
   id: string;
@@ -34,7 +35,7 @@ export const mapGoogleBookToBook = (book: GoogleBookVolume): Book => {
     id: book.id,
     title: volumeInfo.title?.trim() || 'Titulo desconhecido',
     authors: volumeInfo.authors?.filter(Boolean) ?? [],
-    description: volumeInfo.description ?? null,
+    description: htmlToText(volumeInfo.description),
     publisher: volumeInfo.publisher ?? null,
     publishedDate: volumeInfo.publishedDate ?? null,
     thumbnail: normalizeThumbnail(

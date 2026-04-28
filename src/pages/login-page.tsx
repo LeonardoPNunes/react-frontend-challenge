@@ -1,24 +1,24 @@
-import { zodResolver } from '@hookform/resolvers/zod';
-import type { NavigateFn } from '@tanstack/react-router';
-import { BookHeart, ShieldCheck } from 'lucide-react';
-import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { NavigateFn } from "@tanstack/react-router";
+import { BookHeart, ShieldCheck } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 import {
   type LoginFormValues,
   loginSchema,
-} from '@/features/auth/model/auth-schema';
-import { useAuthStore } from '@/features/auth/model/auth-store';
-import { Button } from '@/shared/ui/button';
+} from "@/features/auth/model/auth-schema";
+import { useAuthStore } from "@/features/auth/model/auth-store";
+import { Button } from "@/shared/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '@/shared/ui/card';
-import { Input } from '@/shared/ui/input';
-import { ThemeToggle } from '@/shared/ui/theme-toggle';
+} from "@/shared/ui/card";
+import { Input } from "@/shared/ui/input";
+import { ThemeToggle } from "@/shared/ui/theme-toggle";
 
 type LoginPageProps = {
   navigate: NavigateFn;
@@ -34,15 +34,15 @@ export const LoginPage = ({ navigate }: LoginPageProps) => {
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: '',
-      password: '',
+      email: "",
+      password: "",
     },
   });
 
   const onSubmit = async (values: LoginFormValues) => {
     login(values.email);
-    toast.success('Sessao iniciada com sucesso.');
-    await navigate({ to: '/discover' });
+    toast.success("Sessao iniciada com sucesso.");
+    await navigate({ to: "/discover" });
   };
 
   return (
@@ -55,15 +55,16 @@ export const LoginPage = ({ navigate }: LoginPageProps) => {
         <section className="rounded-[2rem] border border-border/70 bg-card/85 p-8 shadow-soft backdrop-blur">
           <div className="space-y-6">
             <p className="text-sm font-semibold uppercase tracking-[0.35em] text-primary">
-              React Frontend Challenge
+              Frontend Challenge - INBAZZ
             </p>
             <div className="space-y-4">
               <h1 className="max-w-xl text-4xl font-semibold leading-tight sm:text-5xl">
-                Organize sua biblioteca pessoal com uma estante virtual elegante e rapida.
+                Organize sua biblioteca pessoal com uma estante virtual elegante
+                e rapida.
               </h1>
               <p className="max-w-2xl text-base leading-7 text-muted-foreground">
-                Pesquise na Google Books API, acompanhe leituras, alterne tema e mantenha sua
-                colecao local persistida.
+                Pesquise na Google Books API, acompanhe leituras, alterne tema e
+                mantenha sua coleção de forma local.
               </p>
             </div>
 
@@ -73,7 +74,9 @@ export const LoginPage = ({ navigate }: LoginPageProps) => {
                   <BookHeart className="mb-3 h-6 w-6 text-primary" />
                   <p className="font-semibold">Descoberta inteligente</p>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    Busca com debounce, filtros e paginacao para evitar flood na API.
+                    Sistema de busca eficiente, com filtros e organização de
+                    resultados, proporcionando uma navegação rápida e uma
+                    experiência mais fluida para o usuário.
                   </p>
                 </CardContent>
               </Card>
@@ -108,10 +111,12 @@ export const LoginPage = ({ navigate }: LoginPageProps) => {
                   id="email"
                   type="email"
                   placeholder="voce@exemplo.com"
-                  {...register('email')}
+                  {...register("email")}
                 />
                 {errors.email ? (
-                  <p className="text-sm text-destructive">{errors.email.message}</p>
+                  <p className="text-sm text-destructive">
+                    {errors.email.message}
+                  </p>
                 ) : null}
               </div>
 
@@ -123,15 +128,17 @@ export const LoginPage = ({ navigate }: LoginPageProps) => {
                   id="password"
                   type="password"
                   placeholder="*******"
-                  {...register('password')}
+                  {...register("password")}
                 />
                 {errors.password ? (
-                  <p className="text-sm text-destructive">{errors.password.message}</p>
+                  <p className="text-sm text-destructive">
+                    {errors.password.message}
+                  </p>
                 ) : null}
               </div>
 
               <Button className="w-full" type="submit" disabled={isSubmitting}>
-                {isSubmitting ? 'Entrando...' : 'Entrar'}
+                {isSubmitting ? "Entrando..." : "Entrar"}
               </Button>
             </form>
           </CardContent>

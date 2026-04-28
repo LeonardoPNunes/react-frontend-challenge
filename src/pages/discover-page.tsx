@@ -1,32 +1,32 @@
-import { useQuery } from '@tanstack/react-query';
-import { Link } from '@tanstack/react-router';
-import { Search } from 'lucide-react';
-import { useState } from 'react';
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
+import { Search } from "lucide-react";
+import { useState } from "react";
 
-import { booksQueries } from '@/entities/books/api/books-queries';
-import { BookCard } from '@/features/books-discovery/ui/book-card';
-import { BooksGridSkeleton } from '@/features/books-discovery/ui/books-grid-skeleton';
-import { SearchFiltersForm } from '@/features/books-discovery/ui/search-filters-form';
-import { useDebouncedValue } from '@/shared/lib/debounce';
-import { Button } from '@/shared/ui/button';
+import { booksQueries } from "@/entities/books/api/books-queries";
+import { BookCard } from "@/features/books-discovery/ui/book-card";
+import { BooksGridSkeleton } from "@/features/books-discovery/ui/books-grid-skeleton";
+import { SearchFiltersForm } from "@/features/books-discovery/ui/search-filters-form";
+import { useDebouncedValue } from "@/shared/lib/debounce";
+import { Button } from "@/shared/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '@/shared/ui/card';
-import { EmptyState } from '@/shared/ui/empty-state';
-import { Input } from '@/shared/ui/input';
+} from "@/shared/ui/card";
+import { EmptyState } from "@/shared/ui/empty-state";
+import { Input } from "@/shared/ui/input";
 
 export const DiscoverPage = () => {
-  const [search, setSearch] = useState('clean architecture');
+  const [search, setSearch] = useState("clean architecture");
   const [filters, setFilters] = useState<{
-    printType: 'all' | 'books' | 'magazines';
-    orderBy: 'relevance' | 'newest';
+    printType: "all" | "books" | "magazines";
+    orderBy: "relevance" | "newest";
   }>({
-    printType: 'all',
-    orderBy: 'relevance',
+    printType: "all",
+    orderBy: "relevance",
   });
   const [page, setPage] = useState(1);
 
@@ -51,7 +51,7 @@ export const DiscoverPage = () => {
         <CardHeader>
           <CardTitle>Descoberta de livros</CardTitle>
           <CardDescription>
-            Pesquise por titulo, autor ou assunto. Os filtros usam TanStack Form e a busca respeita debounce.
+            Pesquise por titulo, autor ou assunto.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -90,7 +90,7 @@ export const DiscoverPage = () => {
       {query.isError ? (
         <EmptyState
           title="Nao foi possivel carregar os livros"
-          description="Tente novamente em instantes. O erro foi tratado sem quebrar a tela."
+          description={query.error.message}
           action={
             <Button type="button" onClick={() => void query.refetch()}>
               Tentar novamente
@@ -109,10 +109,14 @@ export const DiscoverPage = () => {
         />
       ) : null}
 
-      {!query.isPending && !query.isError && (query.data?.items.length ?? 0) > 0 ? (
+      {!query.isPending &&
+      !query.isError &&
+      (query.data?.items.length ?? 0) > 0 ? (
         <>
           {query.isFetching ? (
-            <p className="text-sm text-muted-foreground">Atualizando resultados...</p>
+            <p className="text-sm text-muted-foreground">
+              Atualizando resultados...
+            </p>
           ) : null}
           <div className="grid gap-4 lg:grid-cols-2">
             {query.data?.items.map((book) => (
@@ -150,7 +154,8 @@ export const DiscoverPage = () => {
           <div>
             <p className="text-lg font-semibold">Quer revisar sua colecao?</p>
             <p className="text-sm text-muted-foreground">
-              Acesse a estante para alterar status, ordenar por titulo ou finalizar leituras.
+              Acesse a estante para alterar status, ordenar por titulo ou
+              finalizar leituras.
             </p>
           </div>
           <Button asChild variant="secondary">

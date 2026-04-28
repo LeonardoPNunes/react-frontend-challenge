@@ -5,24 +5,27 @@ import {
   getSortedRowModel,
   type SortingState,
   useReactTable,
-} from '@tanstack/react-table';
-import { ArrowUpDown, Trash2 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+} from "@tanstack/react-table";
+import { ArrowUpDown, Trash2 } from "lucide-react";
+import { useMemo, useState } from "react";
 
-import type { ShelfBook, ShelfStatus } from '@/features/shelf/model/shelf-store';
+import type {
+  ShelfBook,
+  ShelfStatus,
+} from "@/features/shelf/model/shelf-store";
 import {
   shelfStatusOptions,
   useShelfStore,
-} from '@/features/shelf/model/shelf-store';
-import { formatPublishedDate } from '@/shared/lib/formatters';
-import { BookCover } from '@/shared/ui/book-cover';
-import { Button } from '@/shared/ui/button';
+} from "@/features/shelf/model/shelf-store";
+import { formatPublishedDate } from "@/shared/lib/formatters";
+import { BookCover } from "@/shared/ui/book-cover";
+import { Button } from "@/shared/ui/button";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-} from '@/shared/ui/select';
+} from "@/shared/ui/select";
 import {
   Table,
   TableBody,
@@ -30,23 +33,23 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/shared/ui/table';
+} from "@/shared/ui/table";
 
-import { ShelfStatusBadge } from './shelf-status-badge';
+import { ShelfStatusBadge } from "./shelf-status-badge";
 
 const columnHelper = createColumnHelper<ShelfBook>();
 
 export const ShelfTable = ({ data }: { data: ShelfBook[] }) => {
   const [sorting, setSorting] = useState<SortingState>([
-    { id: 'savedAt', desc: true },
+    { id: "savedAt", desc: true },
   ]);
   const removeBook = useShelfStore((state) => state.removeBook);
   const updateStatus = useShelfStore((state) => state.updateStatus);
 
   const columns = useMemo(
     () => [
-      columnHelper.accessor('thumbnail', {
-        header: 'Capa',
+      columnHelper.accessor("thumbnail", {
+        header: "Capa",
         cell: ({ row }) => (
           <div className="relative">
             <BookCover
@@ -61,40 +64,62 @@ export const ShelfTable = ({ data }: { data: ShelfBook[] }) => {
         ),
         enableSorting: false,
       }),
-      columnHelper.accessor('title', {
+      columnHelper.accessor("title", {
         header: ({ column }) => (
           <Button
             type="button"
             variant="ghost"
             size="sm"
-            onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             Titulo
             <ArrowUpDown className="h-4 w-4" />
           </Button>
         ),
         cell: ({ row }) => (
-          <div className="min-w-[220px]">
+          <div className="min-w-[120px]">
             <p className="font-medium">{row.original.title}</p>
             <p className="text-xs text-muted-foreground">
               {row.original.authors.length > 0
-                ? row.original.authors.join(', ')
-                : 'Autor desconhecido'}
+                ? row.original.authors.join(", ")
+                : "Autor desconhecido"}
             </p>
           </div>
         ),
       }),
-      columnHelper.accessor('publishedDate', {
-        header: 'Publicacao',
-        cell: ({ getValue }) => formatPublishedDate(getValue()),
-      }),
-      columnHelper.accessor('status', {
+      columnHelper.accessor("authors", {
         header: ({ column }) => (
           <Button
             type="button"
             variant="ghost"
             size="sm"
-            onClick={() => column.toggleSorting(column.getIsSorted() === 'asc')}
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          >
+            Autor
+            <ArrowUpDown className="h-4 w-4" />
+          </Button>
+        ),
+        cell: ({ row }) => (
+          <div className="min-w-[120px]">
+            <p className="font-medium">
+              {row.original.authors.length > 0
+                ? row.original.authors.join(", ")
+                : "Autor desconhecido"}
+            </p>
+          </div>
+        ),
+      }),
+      columnHelper.accessor("publishedDate", {
+        header: "Publicacao",
+        cell: ({ getValue }) => formatPublishedDate(getValue()),
+      }),
+      columnHelper.accessor("status", {
+        header: ({ column }) => (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             Status
             <ArrowUpDown className="h-4 w-4" />
@@ -122,8 +147,8 @@ export const ShelfTable = ({ data }: { data: ShelfBook[] }) => {
         ),
       }),
       columnHelper.display({
-        id: 'actions',
-        header: 'Acoes',
+        id: "actions",
+        header: "Acoes",
         cell: ({ row }) => (
           <Button
             type="button"
@@ -136,8 +161,8 @@ export const ShelfTable = ({ data }: { data: ShelfBook[] }) => {
           </Button>
         ),
       }),
-      columnHelper.accessor('savedAt', {
-        header: '',
+      columnHelper.accessor("savedAt", {
+        header: "",
         cell: () => null,
       }),
     ],
@@ -165,7 +190,9 @@ export const ShelfTable = ({ data }: { data: ShelfBook[] }) => {
                 {headerGroup.headers.map((header) => (
                   <TableHead
                     key={header.id}
-                    className={header.column.id === 'savedAt' ? 'hidden' : undefined}
+                    className={
+                      header.column.id === "savedAt" ? "hidden" : undefined
+                    }
                   >
                     {header.isPlaceholder
                       ? null
@@ -184,7 +211,9 @@ export const ShelfTable = ({ data }: { data: ShelfBook[] }) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cell.column.id === 'savedAt' ? 'hidden' : undefined}
+                    className={
+                      cell.column.id === "savedAt" ? "hidden" : undefined
+                    }
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
